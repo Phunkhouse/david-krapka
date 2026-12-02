@@ -77,7 +77,13 @@ const [before, after] = family.title.split(family.highlight)
         {tools.map(({ Logo, ...tool }, index) => (
           <li class:list={['tool', index === 1 && 'paper-yellow']}>
             <div class="logo" aria-hidden="true">
-              <Logo width={64} height={64} aria-hidden="true" />
+              <div class="mark copy">
+                <Logo width={64} height={64} aria-hidden="true" />
+              </div>
+              <div class="mark ink">
+                <Logo width={64} height={64} aria-hidden="true" />
+              </div>
+              <div class="scan"></div>
             </div>
             <p class="label">{tool.label}</p>
             <h3 lang="en">{tool.name}</h3>
@@ -111,6 +117,59 @@ const [before, after] = family.title.split(family.highlight)
     </div>
   </div>
 </section>
+
+<script>
+  // The shiver (docs/design/motion.md): every 1.6 to 3.2 s one logo, picked
+  // at random and never the same twice in a row, gets .shiver for one run of
+  // its animation. It picks only under html.motion, while the press runs
+  // (not html.paused) and while the portrait is on screen, so the pause
+  // control, reduced motion and the off-screen rule apply as for [data-loop].
+  // Without JavaScript the logos stay still.
+  const root = document.documentElement
+  const tools = document.querySelector<HTMLElement>('#family .tools')
+  const logos = [...(tools?.querySelectorAll<HTMLElement>('.logo') ?? [])]
+
+  if (tools && logos.length > 1 && 'IntersectionObserver' in window) {
+    let visible = false
+    let last = -1
+
+    new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting)
+    }).observe(tools)
+
+    for (const logo of logos) {
+      // The pink copy's animation is the longest-lived; its end ends the run.
+      logo.addEventListener('animationend', (event) => {
+        if ((event.target as Element).classList.contains('copy')) {
+          logo.classList.remove('shiver')
+        }
+      })
+    }
+
+    const shiver = () => {
+      const motion =
+        root.classList.contains('motion') && !root.classList.contains('paused')
+      if (!motion || !visible) return
+      // Any logo first; after that, any but the last one.
+      const choices = last < 0 ? logos.length : logos.length - 1
+      let index = Math.floor(Math.random() * choices)
+      if (last >= 0 && index >= last) index += 1
+      last = index
+      logos[index].classList.add('shiver')
+    }
+
+    const next = () => {
+      window.setTimeout(
+        () => {
+          shiver()
+          next()
+        },
+        1600 + Math.random() * 1600,
+      )
+    }
+    next()
+  }
+</script>
 
 <style>
   .family {
@@ -224,24 +283,139 @@ const [before, after] = family.title.split(family.highlight)
     background-color: var(--yellow);
   }
 
+  /* --u scales the shiver's pixel values with the tile (1 at 104 px). */
   .logo {
-    display: flex;
+    --u: 0.7;
+
+    position: relative;
     grid-row: span 3;
-    align-items: center;
-    justify-content: center;
     width: 72px;
     height: 72px;
+    overflow: hidden;
     border: var(--border);
     /* A finer pink dot screen than .dots-pink, so the mark stays in front */
     background: radial-gradient(var(--pink) 1.1px, transparent 1.6px) 0 0 / 9px
       9px var(--paper);
+    isolation: isolate;
   }
 
-  .logo :global(svg) {
+  /* Two layers of the same mark: a pink copy slipped out of register behind
+     the mark in its own colours. */
+  .mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .mark :global(svg) {
     width: 44px;
     height: 44px;
-    /* The pink copy of the mark, slipped out of register */
-    filter: drop-shadow(3px 2px 0 var(--pink-overprint));
+  }
+
+  .copy {
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    transform: translate(calc(var(--u) * 4px), calc(var(--u) * 3px));
+  }
+
+  .copy :global([stroke]:not([stroke='none'])) {
+    stroke: var(--pink);
+  }
+
+  .copy :global([fill]:not([fill='none'])) {
+    fill: var(--pink);
+  }
+
+  /* The roller bar of the shiver; hidden at rest. */
+  .scan {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: calc(var(--u) * 12px);
+    background: var(--pink);
+    mix-blend-mode: multiply;
+    opacity: 0;
+  }
+
+  /* The shiver (docs/design/motion.md): the script below adds .shiver to one
+     logo at a time. Hard steps like the portrait's ink slip, transform and
+     opacity only, 0.9 s, then the mark is back at rest. Only under
+     html.motion, so reduced motion keeps the logos still. */
+  :global(html.motion) .shiver .ink {
+    animation: shiver-ink 0.9s steps(1, end);
+  }
+
+  :global(html.motion) .shiver .copy {
+    animation: shiver-copy 0.9s steps(1, end);
+  }
+
+  :global(html.motion) .shiver .scan {
+    animation: shiver-scan 0.9s linear;
+  }
+
+  @keyframes shiver-ink {
+    0% {
+      transform: translate(0, 0);
+    }
+    10% {
+      transform: translate(calc(var(--u) * 5px), calc(var(--u) * -3px));
+    }
+    22% {
+      transform: translate(calc(var(--u) * -5px), calc(var(--u) * 2px))
+        skewX(-6deg);
+    }
+    34% {
+      transform: translate(calc(var(--u) * 3px), 0);
+    }
+    46%,
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+
+  @keyframes shiver-copy {
+    0% {
+      transform: translate(calc(var(--u) * 4px), calc(var(--u) * 3px));
+    }
+    8% {
+      transform: translate(calc(var(--u) * -9px), calc(var(--u) * 5px));
+    }
+    20% {
+      transform: translate(calc(var(--u) * 9px), calc(var(--u) * -4px))
+        skewX(-8deg);
+    }
+    32% {
+      transform: translate(calc(var(--u) * -3px), calc(var(--u) * 2px));
+    }
+    44% {
+      transform: translate(calc(var(--u) * 11px), 0);
+    }
+    56%,
+    100% {
+      transform: translate(calc(var(--u) * 4px), calc(var(--u) * 3px));
+    }
+  }
+
+  @keyframes shiver-scan {
+    0% {
+      opacity: 0;
+      transform: translateY(calc(var(--u) * -14px));
+    }
+    6% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(calc(var(--u) * 92px));
+    }
+    44%,
+    100% {
+      opacity: 0;
+      transform: translateY(calc(var(--u) * 110px));
+    }
   }
 
   .tool h3 {
@@ -353,14 +527,15 @@ const [before, after] = family.title.split(family.highlight)
     }
 
     .logo {
+      --u: 1;
+
       width: 104px;
       height: 104px;
     }
 
-    .logo :global(svg) {
+    .mark :global(svg) {
       width: 64px;
       height: 64px;
-      filter: drop-shadow(4px 3px 0 var(--pink-overprint));
     }
 
     .role {
