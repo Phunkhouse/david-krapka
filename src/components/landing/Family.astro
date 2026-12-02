@@ -1,0 +1,411 @@
+---
+import type { SvgComponent } from 'astro/types'
+import Button from '../Button.astro'
+import SectionHeading from '../SectionHeading.astro'
+import { t, type Locale } from '../../i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const { family } = t(locale).home
+
+// Each toolkit's logo, named after its slug (src/assets/family/README.md).
+const logos = import.meta.glob<{ default: SvgComponent }>(
+  '../../assets/family/*.svg',
+  { eager: true },
+)
+const logoFor = (slug: string) => {
+  const logo = logos[`../../assets/family/${slug}.svg`]
+  if (!logo) {
+    throw new Error(
+      `Toolkit "${slug}" has no logo in src/assets/family/. Check the slugs in src/i18n/${locale}.ts.`,
+    )
+  }
+  return logo.default
+}
+
+// Every toolkit has its own site on GitHub Pages under the same slug.
+const tools = family.tools.map((tool) => {
+  const site = `phunkhouse.github.io/${tool.slug}`
+  return {
+    ...tool,
+    Logo: logoFor(tool.slug),
+    href: `https://${site}/`,
+    site,
+    // AGENTS.md is a file name: set it in mono like the other file names.
+    text: tool.text.split('AGENTS.md'),
+  }
+})
+
+// The highlighted word of the title, wherever it sits.
+const [before, after] = family.title.split(family.highlight)
+---
+
+<!--
+  The toolkits every project is built with, as a family portrait. The cards
+  are plain (only the site links are links); the sticker is decoration.
+-->
+<section
+  id="family"
+  class="family"
+  tabindex="-1"
+  aria-labelledby="family-title"
+>
+  <div class="inner">
+    <div class="head">
+      <SectionHeading id="family-title" eyebrow={family.eyebrow}>
+        {before}
+        <span class="highlight">{family.highlight}</span>
+        {after}
+      </SectionHeading>
+      <p class="intro">{family.intro}</p>
+      <p class="sticker" aria-hidden="true">
+        {family.sticker.map((line) => (
+          <span>{line}</span>
+        ))}
+      </p>
+    </div>
+
+    <div class="portrait">
+      <div class="bar">
+        <p class="label portrait-label">{family.portrait}</p>
+        <p class="label order">{family.order}</p>
+      </div>
+      <ol class="tools" role="list" aria-label={family.listLabel}>
+        {tools.map(({ Logo, ...tool }, index) => (
+          <li class:list={['tool', index === 1 && 'paper-yellow']}>
+            <div class="logo" aria-hidden="true">
+              <Logo width={64} height={64} aria-hidden="true" />
+            </div>
+            <p class="label">{tool.label}</p>
+            <h3 lang="en">{tool.name}</h3>
+            <p class="role">{tool.role}</p>
+            <p class="text">
+              {tool.text.map((part, i) => (
+                <>
+                  {i > 0 && <code>AGENTS.md</code>}
+                  {part}
+                </>
+              ))}
+            </p>
+            <a class="site" href={tool.href}>
+              {tool.site}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="note">
+      <p class="note-text">{family.note}</p>
+      <div class="note-end">
+        <p class="label motto">{family.motto}</p>
+        <Button variant="secondary" href="https://github.com/Phunkhouse">
+          {family.github}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .family {
+    border-top: var(--border);
+  }
+
+  .family:focus {
+    outline: none;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--pad-section) var(--pad-inline);
+  }
+
+  /* Heading, intro and the sticker in the top-right corner */
+  .head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+  }
+
+  /* Leave the sticker room next to the eyebrow. */
+  .head :global(.section-heading .label) {
+    max-width: calc(100% - 120px);
+  }
+
+  .head :global(.highlight) {
+    text-shadow: none;
+  }
+
+  .intro {
+    max-width: 560px;
+    font-size: var(--text-body-lg);
+    line-height: 1.6;
+  }
+
+  /* A round ink sticker, slapped on at an angle with a pink shadow */
+  .sticker {
+    position: absolute;
+    top: -28px;
+    right: -4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--yellow);
+    box-shadow: 5px 4px 0 var(--pink);
+    font-family: var(--family-display);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    rotate: -8deg;
+  }
+
+  /* The portrait: a framed print with a pink shadow; the ink behind the
+     list shows through the gaps as the lines between the members. */
+  .portrait {
+    border: var(--border);
+    background: var(--ink);
+    box-shadow: 8px 8px 0 var(--pink);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px var(--gap-m);
+    padding: 12px var(--gap-s);
+  }
+
+  .portrait-label {
+    color: var(--yellow);
+  }
+
+  .order {
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .tools {
+    display: grid;
+    gap: 3px;
+    padding: 3px 0 0;
+    list-style: none;
+  }
+
+  .tool {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-content: start;
+    gap: 8px 16px;
+    padding: 22px var(--gap-s);
+    background-color: var(--paper);
+  }
+
+  /* The Starter Pack card keeps its yellow paper (.paper-yellow). */
+  .tool.paper-yellow {
+    background-color: var(--yellow);
+  }
+
+  .logo {
+    display: flex;
+    grid-row: span 3;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border: var(--border);
+    /* A finer pink dot screen than .dots-pink, so the mark stays in front */
+    background: radial-gradient(var(--pink) 1.1px, transparent 1.6px) 0 0 / 9px
+      9px var(--paper);
+  }
+
+  .logo :global(svg) {
+    width: 44px;
+    height: 44px;
+    /* The pink copy of the mark, slipped out of register */
+    filter: drop-shadow(3px 2px 0 var(--pink-overprint));
+  }
+
+  .tool h3 {
+    font-size: var(--text-card);
+    line-height: 1.05;
+  }
+
+  .role {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .text,
+  .site {
+    grid-column: 1 / -1;
+  }
+
+  .text {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  code,
+  .site {
+    font-family: var(--family-mono);
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+
+  /* At least 24 px tall as a target (WCAG 2.5.8); long site names wrap. */
+  .site {
+    align-self: start;
+    justify-self: start;
+    padding-block: 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-s);
+    padding: var(--gap-m) var(--gap-s);
+    border: var(--border);
+    background: var(--tint);
+  }
+
+  .note-text {
+    max-width: 760px;
+    font-size: var(--text-body-lg);
+    line-height: 1.55;
+  }
+
+  .note-end {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--gap-s);
+  }
+
+  .motto {
+    font-weight: 400;
+  }
+
+  /* From 720 px: members in two columns, logo above the text */
+  @media (min-width: 720px) {
+    .inner {
+      gap: 64px;
+    }
+
+    .head :global(.section-heading .label) {
+      max-width: none;
+    }
+
+    .head {
+      padding-right: 190px;
+    }
+
+    .sticker {
+      top: -36px;
+      right: 0;
+      width: 168px;
+      height: 168px;
+      padding: 0 18px;
+      box-shadow: 8px 7px 0 var(--pink);
+      font-size: 17px;
+      line-height: 1.05;
+    }
+
+    .portrait {
+      box-shadow: 12px 12px 0 var(--pink);
+    }
+
+    .bar {
+      padding: 14px var(--gap-m);
+    }
+
+    .tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tool {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-xs);
+      padding: 32px;
+    }
+
+    .logo {
+      width: 104px;
+      height: 104px;
+    }
+
+    .logo :global(svg) {
+      width: 64px;
+      height: 64px;
+      filter: drop-shadow(4px 3px 0 var(--pink-overprint));
+    }
+
+    .role {
+      font-size: 15px;
+    }
+
+    .site {
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    .note {
+      padding: 28px 32px;
+    }
+  }
+
+  /* From 1100 px: three columns, heading and intro side by side */
+  @media (min-width: 1100px) {
+    .head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: end;
+      gap: var(--gap-2xl);
+      padding-right: 0;
+    }
+
+    /* The sticker sits above the intro, not over it */
+    .intro {
+      padding-right: 200px;
+    }
+
+    .tools {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .note {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .note-end {
+      flex-direction: row;
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--gap-m);
+    }
+  }
+</style>
