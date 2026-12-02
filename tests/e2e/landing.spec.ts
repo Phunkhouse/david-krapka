@@ -23,8 +23,8 @@ const pages = [
     subjects: ['Role: ', 'Project: '],
     headings: [
       'Selected work',
-      "It's all about family",
       'How I think & build',
+      "It's all about family",
       'Big team. Small team.',
       'Playful by design. Serious about the work.',
       "Let's work together.",
@@ -42,8 +42,8 @@ const pages = [
     subjects: ['Pozice: ', 'Projekt: '],
     headings: [
       'Vybraná práce',
-      'Rodina je základ',
       'Jak přemýšlím a tvořím',
+      'Rodina je základ',
       'Velký tým. Malý tým.',
       'Hravý v designu. Vážný v práci.',
       'Pojďme na to.',
@@ -80,10 +80,10 @@ for (const {
         'Vladan Vaněk',
         'UpVideo',
         'Systerna',
-        ...toolkits,
         'Think',
         'Make',
         'Rethink',
+        ...toolkits,
         'Emplifi',
         'Freelance',
         lang === 'en' ? 'Hiring?' : 'Hledáte do týmu?',
@@ -270,9 +270,16 @@ for (const {
       for (const [index, name] of toolkits.entries()) {
         const tool = tools.nth(index)
         await expect(tool.getByRole('heading', { level: 3 })).toHaveText(name)
-        await expect(tool.getByRole('link')).toHaveAttribute(
+        const link = tool.getByRole('link')
+        await expect(link).toHaveAttribute(
           'href',
           /^https:\/\/phunkhouse\.github\.io\/[a-z-]+\/$/,
+        )
+        // Opens in a new tab, says so, and gives the site no opener.
+        await expect(link).toHaveAttribute('target', '_blank')
+        await expect(link).toHaveAttribute('rel', 'noopener')
+        await expect(link).toHaveAccessibleName(
+          lang === 'en' ? /opens in a new tab/ : /otevře se v novém panelu/,
         )
       }
       await expect(

@@ -108,6 +108,8 @@ export const en = {
       portrait: 'Family portrait · 6 members',
       order: 'In order of appearance in a project',
       listLabel: 'The toolkits',
+      // Read after each toolkit's site link, which opens in a new tab.
+      newTab: '(opens in a new tab)',
       tools: [
         {
           slug: 'ai-discovery-toolkit',
