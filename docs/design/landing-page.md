@@ -4,7 +4,7 @@ The only page fully designed so far. Order of sections, layout at desktop (1440 
 
 Copy below is the mockup copy. Square brackets mark **missing content** that must be confirmed or removed before launch (see [content and case studies](../content-and-case-studies.md)). Mobile sometimes uses a shorter variant; it is noted where it differs.
 
-Anchors: `#top`, `#work`, `#family`, `#approach`, `#experience`, `#about`, `#contact`.
+Anchors: `#top`, `#work`, `#approach`, `#family`, `#experience`, `#about`, `#contact`.
 
 ## Implementation decisions (milestone 3)
 
@@ -68,9 +68,27 @@ Card art: each client card shows its initial in medium halftone on tint or yello
 
 Card links currently point to anchors (`#kultomat`, `#eucal` …). In the build they link to case study pages. Whether short client projects get their own pages is decided in [milestone 5](../MILESTONES.md).
 
-## 2a. The family (`#family`)
+## 3. How I think & build (`#approach`)
 
-Added 2 December 2026 from the “The family” page of the canvas (mockups `D-Family`, `M-Family`, `D-Family-CS`, `M-Family-CS`): the six toolkits David builds every project with. Not in the header navigation. Logos come from each toolkit's own site and keep their own colours (`src/assets/family/`).
+**Desktop.** H2 left, intro right. A 3-column grid with a 3 px ink border and 18 px rollers on both sides. Each column has a counter, a title, a paragraph and a huge small-dot halftone letter bleeding off the bottom right. The middle column is yellow paper with a pink copy of “M”. Below: the “AI + me” strip on tint.
+
+**Mobile.** Columns stack vertically (min-height 170 px each), with shorter paragraphs. The “AI + me” tag sits above its text.
+
+| Element | English | Czech |
+| --- | --- | --- |
+| H2 | How I think & build | Jak přemýšlím a tvořím |
+| Intro | The same three turns of the drum on every project, big or small. Good products start with good questions. | Stejné tři otáčky válce u každého projektu, velkého i malého. Dobré produkty začínají dobrými otázkami. |
+| 1/3 Think | Understand the problem, ask the questions and choose priorities. Who is this for, and what happens if we don't build it? | Pochopit problém, ptát se a stanovit priority. Pro koho to je a co se stane, když to nepostavíme? |
+| 2/3 Make | Turn the intention into a working product: UX, implementation, collaboration and running it in production. | Proměnit záměr ve fungující produkt: UX, implementace, spolupráce a provoz. |
+| 3/3 Rethink | Validate, learn and change direction. Feedback, iteration, and the things I chose not to build. | Ověřit, poučit se a změnit směr. Zpětná vazba, iterace a věci, které jsem se rozhodl nestavět. |
+| Tag | AI + me | AI a já |
+| AI text | I use AI tools in my work, openly. Each case study says what I specified, designed and decided, what AI helped with, and how I reviewed and tested the result. | V práci otevřeně používám nástroje AI. Každá případová studie říká, co jsem zadal, navrhl a rozhodl já, s čím pomohla AI a jak jsem výsledek zkontroloval a otestoval. |
+
+Column titles stay in English in Czech (they match the hero claim). Mobile paragraphs are the first sentence only.
+
+## 3a. The family (`#family`)
+
+Added 2 December 2026 from the “The family” page of the canvas (mockups `D-Family`, `M-Family`, `D-Family-CS`, `M-Family-CS`): the six toolkits David builds every project with. It follows How I think & build (moved there from below Selected work the same day) and is not in the header navigation. Logos come from each toolkit's own site and keep their own colours (`src/assets/family/`).
 
 **Desktop.** Paper background under a 3 px ink rule. The H2 (one word on yellow highlight, pink offset shadow) and eyebrow on the left, the intro on the right, and a round ink sticker in the top-right corner, rotated −8°, with a pink shadow (decorative, `aria-hidden`). Below it the “family portrait”: a framed list with an ink title bar and a 12 px pink shadow, three columns of members separated by 3 px ink lines. Each member has a 104 px logo tile (paper with a fine pink dot screen, the logo with a pink copy slipped out of register), a numbered mono label, the name, a one-line family role, a description and a link to its site, which opens in a new tab (marked with ↗ and announced to screen readers). The Starter Pack, which calls on the others, is on yellow paper. A tint strip ends the section with a note, a motto and a yellow button to GitHub.
 
@@ -90,24 +108,6 @@ Added 2 December 2026 from the “The family” page of the canvas (mockups `D-F
 | Motto · button | Ride or die. Open source. · Meet the family on GitHub → | Rodina drží spolu. Open source. · Celá rodina na GitHubu → |
 
 Roles and descriptions of each member are in `src/i18n/en.ts` and `cs.ts` (`home.family.tools`).
-
-## 3. How I think & build (`#approach`)
-
-**Desktop.** H2 left, intro right. A 3-column grid with a 3 px ink border and 18 px rollers on both sides. Each column has a counter, a title, a paragraph and a huge small-dot halftone letter bleeding off the bottom right. The middle column is yellow paper with a pink copy of “M”. Below: the “AI + me” strip on tint.
-
-**Mobile.** Columns stack vertically (min-height 170 px each), with shorter paragraphs. The “AI + me” tag sits above its text.
-
-| Element | English | Czech |
-| --- | --- | --- |
-| H2 | How I think & build | Jak přemýšlím a tvořím |
-| Intro | The same three turns of the drum on every project, big or small. Good products start with good questions. | Stejné tři otáčky válce u každého projektu, velkého i malého. Dobré produkty začínají dobrými otázkami. |
-| 1/3 Think | Understand the problem, ask the questions and choose priorities. Who is this for, and what happens if we don't build it? | Pochopit problém, ptát se a stanovit priority. Pro koho to je a co se stane, když to nepostavíme? |
-| 2/3 Make | Turn the intention into a working product: UX, implementation, collaboration and running it in production. | Proměnit záměr ve fungující produkt: UX, implementace, spolupráce a provoz. |
-| 3/3 Rethink | Validate, learn and change direction. Feedback, iteration, and the things I chose not to build. | Ověřit, poučit se a změnit směr. Zpětná vazba, iterace a věci, které jsem se rozhodl nestavět. |
-| Tag | AI + me | AI a já |
-| AI text | I use AI tools in my work, openly. Each case study says what I specified, designed and decided, what AI helped with, and how I reviewed and tested the result. | V práci otevřeně používám nástroje AI. Každá případová studie říká, co jsem zadal, navrhl a rozhodl já, s čím pomohla AI a jak jsem výsledek zkontroloval a otestoval. |
-
-Column titles stay in English in Czech (they match the hero claim). Mobile paragraphs are the first sentence only.
 
 ## 4. Experience (`#experience`)
 
