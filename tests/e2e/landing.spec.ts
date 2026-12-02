@@ -270,9 +270,16 @@ for (const {
       for (const [index, name] of toolkits.entries()) {
         const tool = tools.nth(index)
         await expect(tool.getByRole('heading', { level: 3 })).toHaveText(name)
-        await expect(tool.getByRole('link')).toHaveAttribute(
+        const link = tool.getByRole('link')
+        await expect(link).toHaveAttribute(
           'href',
           /^https:\/\/phunkhouse\.github\.io\/[a-z-]+\/$/,
+        )
+        // Opens in a new tab, says so, and gives the site no opener.
+        await expect(link).toHaveAttribute('target', '_blank')
+        await expect(link).toHaveAttribute('rel', 'noopener')
+        await expect(link).toHaveAccessibleName(
+          lang === 'en' ? /opens in a new tab/ : /otevře se v novém panelu/,
         )
       }
       await expect(

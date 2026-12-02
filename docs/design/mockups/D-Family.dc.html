@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The family section, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&amp;family=Sora:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1b2f7a}a:hover{color:#1b2f7a;text-decoration-thickness:3px}
+.disp{font-family:'Rubik',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;margin:0}
+.mono{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;margin:0}
+.tile{background-color:#fafaf7;background-image:radial-gradient(#ff48b0 1.1px,transparent 1.6px);background-size:9px 9px}
+.mark{filter:drop-shadow(4px 3px 0 rgba(255,72,176,0.55))}
+.yellow{background-color:#ffe800;background-image:radial-gradient(rgba(27,47,122,0.1) 1px,transparent 1.5px);background-size:12px 12px}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; background: #fafaf7; color: #1b2f7a; font-family: 'Sora', sans-serif;">
+
+  <div style="height: 64px; background: #1b2f7a; display: flex; align-items: center; padding: 0 56px;">
+    <p class="mono" style="color: #d6dcf2; font-weight: 400;">↑ Selected work ends here</p>
+  </div>
+
+  <section aria-labelledby="family-title" style="border-top: 3px solid #1b2f7a; padding: 112px 56px; display: flex; flex-direction: column; gap: 64px;">
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; position: relative;">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <p class="mono">Open source · Skills for Claude Code and Codex</p>
+        <h2 id="family-title" class="disp" style="font-size: 92px; line-height: 0.95; text-shadow: 6px 5px 0 rgba(255,72,176,0.55);">It's all about <span style="background: #ffe800; padding: 0 8px; text-shadow: none;">family</span></h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px; padding-right: 150px;">
+        <p style="margin: 0; font-size: 18.5px; line-height: 1.6;">Every project I build goes through the same six toolkits, from the first question to the last post. I wrote them for Claude Code and Codex, I use them every day, and the code is on GitHub for anyone.</p>
+      </div>
+
+      <div aria-hidden="true" style="position: absolute; right: 0; top: -36px; width: 168px; height: 168px; border-radius: 999px; background: #1b2f7a; color: #ffe800; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-8deg); box-shadow: 8px 7px 0 #ff48b0;">
+        <p class="disp" style="font-size: 17px; line-height: 1.05; letter-spacing: -0.01em; padding: 0 18px;">I don't have tools.<br>I have family.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #1b2f7a; box-shadow: 12px 12px 0 #ff48b0; background: #fafaf7;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 3px solid #1b2f7a; background: #1b2f7a; color: #fafaf7;">
+        <p class="mono" style="color: #ffe800;">Family portrait · 6 members</p>
+        <p class="mono" style="font-weight: 400; color: #d6dcf2;">In order of appearance in a project</p>
+      </div>
+
+      <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));">
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-right: 3px solid #1b2f7a; border-bottom: 3px solid #1b2f7a;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#16181F" stroke-width="3" stroke-linecap="round"><path d="M3 20H16"/><path d="M3 26H13"/><path d="M3 32H10"/></g><path d="M24 8L40 38H8Z" fill="none" stroke="#16181F" stroke-width="3.6" stroke-linejoin="round"/><path d="M34 26H45" fill="none" stroke="#2F4FD0" stroke-width="3.8" stroke-linecap="round"/></svg>
+          </div>
+          <p class="mono">01 · Before</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">AI Discovery Toolkit</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">The one who asks “but why?” at dinner.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Frames the problem and decides what to build, or whether to. Its handover becomes the first spec.</p>
+          <a href="https://phunkhouse.github.io/ai-discovery-toolkit/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/ai-discovery-toolkit<span aria-hidden="true"> ↗</span></a>
+        </li>
+
+        <li class="yellow" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-right: 3px solid #1b2f7a; border-bottom: 3px solid #1b2f7a;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 41.5h12v-10h11v-10h11" fill="none" stroke="#132228" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="5.4" fill="#FFB21E"/></svg>
+          </div>
+          <p class="mono">02 · Start · Head of the family</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">AI Starter Pack</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">Sets the house rules. Everyone follows them.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Profiles, recipes and the <code style="font-family: 'Space Mono', monospace; font-size: 14px;">AGENTS.md</code> every project starts from. It calls on the rest of the family.</p>
+          <a href="https://phunkhouse.github.io/ai-starter-pack/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/ai-starter-pack<span aria-hidden="true"> ↗</span></a>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-bottom: 3px solid #1b2f7a;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#3A4CF0"/><path d="M32 30L52 40L32 50L12 40Z" fill="#fff"/><path d="M32 14L52 24L32 34L12 24Z" fill="#3A4CF0" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="mono">03 · Interface</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">Subfloor</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">The quiet one holding the house up.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Accessible basic components with almost no look of their own. The project puts its design on top.</p>
+          <a href="https://phunkhouse.github.io/subfloor/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/subfloor<span aria-hidden="true"> ↗</span></a>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-right: 3px solid #1b2f7a;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10.5h32" fill="none" stroke="#1E4A3B" stroke-width="5"/><path d="M13 42L24 21.5L35 42" fill="none" stroke="#191C1B" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="4"/><path d="M24 23v19" fill="none" stroke="#191C1B" stroke-width="4.2"/></svg>
+          </div>
+          <p class="mono">04 · Checking</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">AI Audit Toolkit</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">Checks everyone's homework. Touches nothing.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Evidence-based audits: security, correctness, performance, legal and more. Never edits code.</p>
+          <a href="https://phunkhouse.github.io/ai-audit-toolkit/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/ai-audit-toolkit<span aria-hidden="true"> ↗</span></a>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-right: 3px solid #1b2f7a;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="#1A1820" stroke-width="3.4" stroke-linecap="round" d="M6 34A18 18 0 0 1 42 34"/><g fill="none" stroke="#1A1820" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 25L12 26.5"/><path d="M15 19L17 22"/><path d="M24 16V20"/></g><g fill="none" stroke="#7A2E8E" stroke-linecap="round"><path stroke-width="3" d="M36.7 21.3L33.9 24.1"/><path stroke-width="3.6" d="M24 34L36 29.1"/></g><circle fill="#1A1820" cx="24" cy="34" r="4"/><path fill="none" stroke="#1A1820" stroke-width="3" stroke-linecap="round" d="M4 42H44"/></svg>
+          </div>
+          <p class="mono">05 · Measuring</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">AI Eval Toolkit</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">Keeps score. Honestly, even at family games.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Deterministic-first evaluation of features built on language models, with honest reports.</p>
+          <a href="https://phunkhouse.github.io/ai-eval-toolkit/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/ai-eval-toolkit<span aria-hidden="true"> ↗</span></a>
+        </li>
+
+        <li style="display: flex; flex-direction: column; gap: 14px; padding: 32px;">
+          <div class="tile" style="width: 104px; height: 104px; border: 3px solid #1b2f7a; display: flex; align-items: center; justify-content: center;">
+            <svg class="mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#15171C" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="4.5 3.5" fill="none"><path d="M18 5L14 43"/><path d="M7 17h36"/><path d="M5 31h36"/></g><path d="M34 5l-4 38" stroke="#D9392E" stroke-width="3.8" stroke-linecap="round"/></svg>
+          </div>
+          <p class="mono">06 · Telling people</p>
+          <h3 class="disp" style="font-size: 30px; line-height: 1.05;">AI Social Toolkit</h3>
+          <p style="margin: 0; font-weight: 600; font-size: 15px;">The loud cousin. Still asks before posting.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.55;">Plans and writes a week of posts, then leaves them as drafts for you to publish.</p>
+          <a href="https://phunkhouse.github.io/ai-social-toolkit/" target="_blank" rel="noopener" style="margin-top: auto; font-family: 'Space Mono', monospace; font-size: 14px;">phunkhouse.github.io/ai-social-toolkit<span aria-hidden="true"> ↗</span></a>
+        </li>
+      </ol>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 32px; background: #e9ecf7; border: 3px solid #1b2f7a;">
+      <p style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 760px;">This site is one of the family's projects too: started from the Starter Pack and checked with the Audit Toolkit before launch.</p>
+      <div style="display: flex; align-items: center; gap: 24px; flex-shrink: 0;">
+        <p class="mono" style="font-weight: 400;">Ride or die. Open source.</p>
+        <a href="https://github.com/Phunkhouse" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border: 3px solid #1b2f7a; border-radius: 999px; background: #ffe800; color: #1b2f7a; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 5px 5px 0 #1b2f7a;">Meet the family on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: 64px; border-top: 3px solid #1b2f7a; display: flex; align-items: center; padding: 0 56px;">
+    <p class="mono" style="font-weight: 400;">↓ Approach starts here</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -161,6 +161,38 @@
       "h": 1206,
       "title": "Selected work · desktop · previews in place of the letter art",
       "page": "work-previews"
+    },
+    "D-Family.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1560,
+      "title": "The family · desktop",
+      "page": "family"
+    },
+    "M-Family.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 2900,
+      "title": "The family · mobile",
+      "page": "family"
+    },
+    "D-Family-CS.dc.html": {
+      "x": 1990,
+      "y": 0,
+      "w": 1440,
+      "h": 1560,
+      "title": "Rodina · desktop · CZ",
+      "page": "family"
+    },
+    "M-Family-CS.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 2900,
+      "title": "Rodina · mobil · CZ",
+      "page": "family"
     }
   },
   "createdOnFiles": {
@@ -232,6 +264,14 @@
       "kind": "title1",
       "maxW": 4080,
       "page": "work-previews"
+    },
+    "t12": {
+      "x": 0,
+      "y": -300,
+      "text": "The family · six toolkits as a family portrait · EN and CZ, desktop and mobile",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "family"
     }
   },
   "order": [
@@ -254,7 +294,11 @@
     "Prev-Eucal.dc.html",
     "Prev-VladanVanek.dc.html",
     "Prev-UpVideo.dc.html",
-    "D-Work-Previews.dc.html"
+    "D-Work-Previews.dc.html",
+    "D-Family.dc.html",
+    "M-Family.dc.html",
+    "D-Family-CS.dc.html",
+    "M-Family-CS.dc.html"
   ],
   "pages": [
     {
@@ -276,6 +320,10 @@
     {
       "id": "work-previews",
       "name": "Selected work previews"
+    },
+    {
+      "id": "family",
+      "name": "The family"
     }
   ],
   "title": "Personal Portfolio mockups"

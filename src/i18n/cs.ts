@@ -102,6 +102,7 @@ export const cs: Dictionary = {
       portrait: 'Rodinná fotka · 6 členů',
       order: 'V pořadí, jak v projektu nastupují',
       listLabel: 'Nástroje',
+      newTab: '(otevře se v novém panelu)',
       tools: [
         {
           slug: 'ai-discovery-toolkit',
