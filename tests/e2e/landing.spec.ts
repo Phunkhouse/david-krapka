@@ -1,6 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+// The toolkits in the Family section, in order; names stay in English.
+const toolkits = [
+  'AI Discovery Toolkit',
+  'AI Starter Pack',
+  'Subfloor',
+  'AI Audit Toolkit',
+  'AI Eval Toolkit',
+  'AI Social Toolkit',
+]
+
 const pages = [
   {
     path: '/',
@@ -13,6 +23,7 @@ const pages = [
     subjects: ['Role: ', 'Project: '],
     headings: [
       'Selected work',
+      "It's all about family",
       'How I think & build',
       'Big team. Small team.',
       'Playful by design. Serious about the work.',
@@ -31,6 +42,7 @@ const pages = [
     subjects: ['Pozice: ', 'Projekt: '],
     headings: [
       'Vybraná práce',
+      'Rodina je základ',
       'Jak přemýšlím a tvořím',
       'Velký tým. Malý tým.',
       'Hravý v designu. Vážný v práci.',
@@ -68,6 +80,7 @@ for (const {
         'Vladan Vaněk',
         'UpVideo',
         'Systerna',
+        ...toolkits,
         'Think',
         'Make',
         'Rethink',
@@ -246,6 +259,27 @@ for (const {
       await expect(page.locator('#approach')).toContainText(
         lang === 'en' ? 'AI + me' : 'AI a já',
       )
+    })
+
+    test('the family lists six toolkits, each linking to its site', async ({
+      page,
+    }) => {
+      await page.goto(path)
+      const tools = page.locator('#family').getByRole('listitem')
+      await expect(tools).toHaveCount(toolkits.length)
+      for (const [index, name] of toolkits.entries()) {
+        const tool = tools.nth(index)
+        await expect(tool.getByRole('heading', { level: 3 })).toHaveText(name)
+        await expect(tool.getByRole('link')).toHaveAttribute(
+          'href',
+          /^https:\/\/phunkhouse\.github\.io\/[a-z-]+\/$/,
+        )
+      }
+      await expect(
+        page
+          .locator('#family')
+          .getByRole('link', { name: /on GitHub|na GitHubu/ }),
+      ).toHaveAttribute('href', 'https://github.com/Phunkhouse')
     })
 
     test('experience links back to the projects', async ({ page }) => {

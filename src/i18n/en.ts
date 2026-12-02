@@ -93,6 +93,69 @@ export const en = {
         textShort: 'Tells me what will run out before it does.',
       },
     },
+    // The toolkits I build every project with. Tool names stay in English in
+    // Czech (they are product names); logos and links are in Family.astro,
+    // matched by slug.
+    family: {
+      eyebrow: 'Open source · Skills for Claude Code and Codex',
+      title: "It's all about family",
+      // Word of the title shown highlighted.
+      highlight: 'family',
+      intro:
+        'Every project I build goes through the same six toolkits, from the first question to the last post. I wrote them for Claude Code and Codex, I use them every day, and the code is on GitHub for anyone.',
+      // A nod to Dom's line in the Fast & Furious films. Decorative sticker.
+      sticker: ["I don't have tools.", 'I have family.'],
+      portrait: 'Family portrait · 6 members',
+      order: 'In order of appearance in a project',
+      listLabel: 'The toolkits',
+      tools: [
+        {
+          slug: 'ai-discovery-toolkit',
+          name: 'AI Discovery Toolkit',
+          label: '01 · Before',
+          role: 'The one who asks “but why?” at dinner.',
+          text: 'Frames the problem and decides what to build, or whether to. Its handover becomes the first spec.',
+        },
+        {
+          slug: 'ai-starter-pack',
+          name: 'AI Starter Pack',
+          label: '02 · Start · Head of the family',
+          role: 'Sets the house rules. Everyone follows them.',
+          text: 'Profiles, recipes and the AGENTS.md every project starts from. It calls on the rest of the family.',
+        },
+        {
+          slug: 'subfloor',
+          name: 'Subfloor',
+          label: '03 · Interface',
+          role: 'The quiet one holding the house up.',
+          text: 'Accessible basic components with almost no look of their own. The project puts its design on top.',
+        },
+        {
+          slug: 'ai-audit-toolkit',
+          name: 'AI Audit Toolkit',
+          label: '04 · Checking',
+          role: "Checks everyone's homework. Touches nothing.",
+          text: 'Evidence-based audits: security, correctness, performance, legal and more. Never edits code.',
+        },
+        {
+          slug: 'ai-eval-toolkit',
+          name: 'AI Eval Toolkit',
+          label: '05 · Measuring',
+          role: 'Keeps score. Honestly, even at family games.',
+          text: 'Deterministic-first evaluation of features built on language models, with honest reports.',
+        },
+        {
+          slug: 'ai-social-toolkit',
+          name: 'AI Social Toolkit',
+          label: '06 · Telling people',
+          role: 'The loud cousin. Still asks before posting.',
+          text: 'Plans and writes a week of posts, then leaves them as drafts for you to publish.',
+        },
+      ],
+      note: "This site is one of the family's projects too: started from the Starter Pack and checked with the Audit Toolkit before launch.",
+      motto: 'Ride or die. Open source.',
+      github: 'Meet the family on GitHub →',
+    },
     // Each `*Short` text is the mobile version of the one above it: keep them
     // saying the same thing (the mockups use a shorter wording on mobile).
     approach: {

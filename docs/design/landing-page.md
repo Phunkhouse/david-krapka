@@ -4,7 +4,7 @@ The only page fully designed so far. Order of sections, layout at desktop (1440 
 
 Copy below is the mockup copy. Square brackets mark **missing content** that must be confirmed or removed before launch (see [content and case studies](../content-and-case-studies.md)). Mobile sometimes uses a shorter variant; it is noted where it differs.
 
-Anchors: `#top`, `#work`, `#approach`, `#experience`, `#about`, `#contact`.
+Anchors: `#top`, `#work`, `#family`, `#approach`, `#experience`, `#about`, `#contact`.
 
 ## Implementation decisions (milestone 3)
 
@@ -67,6 +67,29 @@ Card previews (revised 5 November 2026): the featured card and the three client 
 Card art: each client card shows its initial in medium halftone on tint or yellow paper with one shape (Eucal: yellow circle; UpVideo: pink play triangle). Kultomat shows a huge “K” with a pink copy. Systerna shows a yellow “S” over a pink dot circle.
 
 Card links currently point to anchors (`#kultomat`, `#eucal` …). In the build they link to case study pages. Whether short client projects get their own pages is decided in [milestone 5](../MILESTONES.md).
+
+## 2a. The family (`#family`)
+
+Added 2 December 2026 from the canvas mockup “The family section” (desktop and mobile, English and Czech): the six toolkits David builds every project with. Not in the header navigation. Logos come from each toolkit's own site and keep their own colours (`src/assets/family/`).
+
+**Desktop.** Paper background under a 3 px ink rule. The H2 (one word on yellow highlight, pink offset shadow) and eyebrow on the left, the intro on the right, and a round ink sticker in the top-right corner, rotated −8°, with a pink shadow (decorative, `aria-hidden`). Below it the “family portrait”: a framed list with an ink title bar and a 12 px pink shadow, three columns of members separated by 3 px ink lines. Each member has a 104 px logo tile (paper with a fine pink dot screen, the logo with a pink copy slipped out of register), a numbered mono label, the name, a one-line family role, a description and a link to its site. The Starter Pack, which calls on the others, is on yellow paper. A tint strip ends the section with a note, a motto and a yellow button to GitHub.
+
+**Tablet (720–1099 px).** Two columns of members; the heading and intro stack.
+
+**Mobile.** Members stack with a 72 px logo tile beside the label, name and role; the sticker shrinks to 104 px.
+
+| Element | English | Czech |
+| --- | --- | --- |
+| Eyebrow | Open source · Skills for Claude Code and Codex | Open source · Skilly pro Claude Code a Codex |
+| H2 | It's all about **family** | **Rodina** je základ |
+| Intro | Every project I build goes through the same six toolkits, from the first question to the last post. I wrote them for Claude Code and Codex, I use them every day, and the code is on GitHub for anyone. | Každý můj projekt projde stejnými šesti nástroji, od první otázky až po poslední příspěvek. Napsal jsem je pro Claude Code a Codex. Používám je každý den a kód je na GitHubu pro každého. |
+| Sticker (a nod to Dom's line in the Fast & Furious films) | I don't have tools. I have family. | Nemám nástroje. Mám rodinu. |
+| Title bar | Family portrait · 6 members — In order of appearance in a project | Rodinná fotka · 6 členů — V pořadí, jak v projektu nastupují |
+| Members | 01 Before: AI Discovery Toolkit · 02 Start, head of the family: AI Starter Pack · 03 Interface: Subfloor · 04 Checking: AI Audit Toolkit · 05 Measuring: AI Eval Toolkit · 06 Telling people: AI Social Toolkit | 01 Ještě před startem · 02 Start, hlava rodiny · 03 Rozhraní · 04 Kontrola · 05 Měření · 06 Ven do světa (names stay in English) |
+| Note | This site is one of the family's projects too: started from the Starter Pack and checked with the Audit Toolkit before launch. | I tenhle web patří do rodiny. Vznikl ze Starter Packu a před spuštěním ho prověřil Audit Toolkit. |
+| Motto · button | Ride or die. Open source. · Meet the family on GitHub → | Rodina drží spolu. Open source. · Celá rodina na GitHubu → |
+
+Roles and descriptions of each member are in `src/i18n/en.ts` and `cs.ts` (`home.family.tools`).
 
 ## 3. How I think & build (`#approach`)
 
