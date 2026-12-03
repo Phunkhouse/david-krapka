@@ -349,10 +349,8 @@ const home = pathFor(locale, 'home')
       display: grid;
       /* 720 px at 1440 and wider; narrower below so the headline fits. */
       grid-template-columns: minmax(0, 1fr) clamp(400px, 50vw, 720px);
-      /* The shared header sits above; together they fill one screen. The
-         header is 96 px from 720 px (24 px padding around the 48 px mark,
-         Header.astro): keep the two in step. */
-      min-height: clamp(600px, calc(100svh - 96px), 824px);
+      /* The shared header sits above; together they fill one screen. */
+      min-height: clamp(600px, calc(100svh - var(--header-height)), 824px);
     }
 
     .text {
