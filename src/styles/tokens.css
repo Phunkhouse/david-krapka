@@ -71,6 +71,10 @@
   /* Roller width on section panels */
   --roller: clamp(1.375rem, 1.05rem + 1.3333vw, 2.25rem);
   --content-max: 1440px;
+  /* Header bar height from 720 px: 24 px padding around the 48 px mark.
+     The header is at least this tall; the desktop hero subtracts it to fill
+     one screen (tests/e2e/landing.spec.ts checks the fit). */
+  --header-height: 96px;
 
   /* Borders and hard offset shadows (no blur, ever) */
   --border: 3px solid var(--ink);

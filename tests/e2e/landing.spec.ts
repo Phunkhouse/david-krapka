@@ -105,6 +105,24 @@ for (const {
       await expect(page.locator('#work')).toBeFocused()
     })
 
+    // From 1100 px the header and hero fill exactly one screen (until the
+    // hero reaches its 824 px cap). The hero subtracts --header-height, so
+    // this fails if the header's real height drifts from it (audit CLN-010).
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 1280, height: 720 },
+    ]) {
+      test(`header and hero fill the screen at ${viewport.width} × ${viewport.height}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize(viewport)
+        await page.goto(path)
+        const hero = await page.locator('#top').boundingBox()
+        expect(hero).not.toBeNull()
+        expect(hero!.y + hero!.height).toBeCloseTo(viewport.height, 0)
+      })
+    }
+
     test('header link Work lands in the work section', async ({ page }) => {
       await page.goto(path)
       await page
