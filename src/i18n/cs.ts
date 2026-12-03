@@ -94,8 +94,7 @@ export const cs: Dictionary = {
     },
     family: {
       eyebrow: 'Open source · Skilly pro Claude Code a Codex',
-      title: 'Rodina je základ',
-      highlight: 'Rodina',
+      title: ['', 'Rodina', ' je základ'],
       intro:
         'Každý můj projekt projde stejnými šesti nástroji, od první otázky až po poslední příspěvek. Napsal jsem je pro Claude Code a Codex. Používám je každý den a kód je na GitHubu pro každého.',
       sticker: ['Nemám nástroje.', 'Mám rodinu.'],

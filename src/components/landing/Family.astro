@@ -2,6 +2,7 @@
 import type { SvgComponent } from 'astro/types'
 import Button from '../Button.astro'
 import SectionHeading from '../SectionHeading.astro'
+import { profiles } from '../../content/profiles'
 import { t, type Locale } from '../../i18n'
 
 interface Props {
@@ -39,8 +40,8 @@ const tools = family.tools.map((tool) => {
   }
 })
 
-// The highlighted word of the title, wherever it sits.
-const [before, after] = family.title.split(family.highlight)
+// The title in three parts; the middle one is shown highlighted.
+const [before, highlighted, after] = family.title
 ---
 
 <!--
@@ -57,7 +58,7 @@ const [before, after] = family.title.split(family.highlight)
     <div class="head">
       <SectionHeading id="family-title" eyebrow={family.eyebrow}>
         {before}
-        <span class="highlight">{family.highlight}</span>
+        <span class="highlight">{highlighted}</span>
         {after}
       </SectionHeading>
       <p class="intro">{family.intro}</p>
@@ -74,8 +75,13 @@ const [before, after] = family.title.split(family.highlight)
         <p class="label order">{family.order}</p>
       </div>
       <ol class="tools" role="list" aria-label={family.listLabel}>
-        {tools.map(({ Logo, ...tool }, index) => (
-          <li class:list={['tool', index === 1 && 'paper-yellow']}>
+        {tools.map(({ Logo, ...tool }) => (
+          <li
+            class:list={[
+              'tool',
+              tool.slug === 'ai-starter-pack' && 'paper-yellow',
+            ]}
+          >
             <div class="logo" aria-hidden="true">
               <div class="mark copy">
                 <Logo width={64} height={64} aria-hidden="true" />
@@ -110,7 +116,7 @@ const [before, after] = family.title.split(family.highlight)
       <p class="note-text">{family.note}</p>
       <div class="note-end">
         <p class="label motto">{family.motto}</p>
-        <Button variant="secondary" href="https://github.com/Phunkhouse">
+        <Button variant="secondary" href={profiles.github}>
           {family.github}
         </Button>
       </div>

@@ -98,9 +98,8 @@ export const en = {
     // matched by slug.
     family: {
       eyebrow: 'Open source · Skills for Claude Code and Codex',
-      title: "It's all about family",
-      // Word of the title shown highlighted.
-      highlight: 'family',
+      // Highlighted word in the middle.
+      title: ["It's all about ", 'family', ''],
       intro:
         'Every project I build goes through the same six toolkits, from the first question to the last post. I wrote them for Claude Code and Codex, I use them every day, and the code is on GitHub for anyone.',
       // A nod to Dom's line in the Fast & Furious films. Decorative sticker.
