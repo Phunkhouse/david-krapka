@@ -165,3 +165,6 @@ The previous report has no `Remediation log` rows; each finding was checked agai
 
 | Finding | Status (fixed in code, mitigated, accepted, deferred) | Change and date | Notes |
 | --- | --- | --- | --- |
+| CLN-009 | fixed in code | `fix/family-cleanup`, 2026-12-03 | `Family.astro` uses `profiles.github`; `profiles.ts` comment names the Family section. Built `dist/` identical to before; `pnpm verify` and `pnpm test:e2e` (224) pass |
+| CLN-011 | fixed in code | `fix/family-cleanup`, 2026-12-03 | Family title is a three-part tuple in both dictionaries, like About; `highlight` key and `split` removed. Built `dist/` identical, including both headings |
+| CLN-012 | fixed in code | `fix/family-cleanup`, 2026-12-03 | Yellow card chosen by `tool.slug === 'ai-starter-pack'`. Built `dist/` identical |

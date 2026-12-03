@@ -1,7 +1,7 @@
 # 0016. Keep the local mobile menu; adopt Subfloor with the next overlay
 
 Date: 2026-12-03  
-Status: proposed
+Status: accepted (David, 3 December 2026)
 
 ## Context
 

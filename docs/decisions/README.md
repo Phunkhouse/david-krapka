@@ -23,4 +23,4 @@ Copy `template.md` to `0001-short-title.md` and increment numbers without renumb
 | [0013](0013-mit-code-and-reserved-content.md) | MIT for the code, all rights reserved for the content | accepted |
 | [0014](0014-server-side-page-request-counts.md) | Count page requests server-side, without a script or unique visitors | accepted |
 | [0015](0015-standard-ci.md) | Standard CI | accepted |
-| [0016](0016-keep-local-mobile-menu-for-now.md) | Keep the local mobile menu; adopt Subfloor with the next overlay | proposed |
+| [0016](0016-keep-local-mobile-menu-for-now.md) | Keep the local mobile menu; adopt Subfloor with the next overlay | accepted |
