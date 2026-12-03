@@ -301,8 +301,15 @@ const links = sectionLinks(locale).map((link, index) => ({
     transform: translateY(-1.5px) rotate(-45deg);
   }
 
-  /* Mobile menu panel: under the header, filling the rest of the screen */
+  /* Mobile menu panel: under the header, filling the rest of the screen.
+     The content is laid out to 100dvh, above Safari's floating bottom bar
+     (iOS 26+). That bar and the home indicator area are see-through, so the
+     panel's ink runs --menu-bleed further down and the page never shows
+     below it. The overshoot stays off screen: the page cannot scroll while
+     the menu is open. */
   .mobile-menu {
+    --menu-bleed: 160px;
+
     position: absolute;
     z-index: 50;
     top: 100%;
@@ -310,8 +317,8 @@ const links = sectionLinks(locale).map((link, index) => ({
     right: 0;
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - 100%);
-    padding: 24px calc(14px + var(--pad-inline));
+    height: calc(100dvh - 100% + var(--menu-bleed));
+    padding: 24px calc(14px + var(--pad-inline)) calc(24px + var(--menu-bleed));
     border-top: var(--border);
     border-inline: 14px solid var(--yellow);
     overflow-y: auto;
