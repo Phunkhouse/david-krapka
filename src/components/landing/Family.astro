@@ -202,7 +202,16 @@ const [before, after] = family.title.split(family.highlight)
     max-width: calc(100% - 120px);
   }
 
+  /* The highlight's yellow sits under the whole heading, so the line above
+     and its pink shadow print over it instead of being covered by it. */
+  .head :global(h2) {
+    position: relative;
+    isolation: isolate;
+  }
+
   .head :global(.highlight) {
+    position: relative;
+    z-index: -1;
     text-shadow: none;
   }
 
