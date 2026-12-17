@@ -33,7 +33,7 @@ It went live on 26 October 2026 with seven cinemas and covered 17 cinemas from 1
 
 All of it: the question, the product and data rules, the design, the code and running it. It started as a research project on 24 October 2026 and the first public release was live two days later.
 
-I wrote the specification, the milestones and a decision record for every significant choice, 52 by 13 November. I also have an ongoing role inside the product: each week I review the films the matcher was unsure about, decide which classics the site recommends editorially, and approve every social post before it goes out.
+I wrote the specification, the milestones and a decision record for every significant choice, 56 by 17 December. I also have an ongoing role inside the product: each week I review the films the matcher was unsure about, decide which classics the site recommends editorially, and approve every social post before it goes out.
 
 ## Problem and constraints
 
@@ -74,6 +74,15 @@ The constraints shaped everything:
   checkedBy="A dead-man check notices a silent Pi, and a source without a successful run in 24 hours is marked stale on the public coverage page. Written capacity triggers say when to move."
 />
 
+<Decision
+  n={4}
+  name="Build the interface on a shared kit"
+  chose="Move the whole interface onto Subfloor, my own kit of accessible components with almost no look of their own, with screens importing only from a thin Kultomat kit on top"
+  insteadOf="A kit of Kultomat's own, with React Aria as the fallback"
+  because="Overlays, focus, scroll locking and touch are the parts that break differently in every browser. Fixed once in Subfloor and tested in Chromium, WebKit and Firefox, they help every project that uses it, and Kultomat keeps its look through its own design tokens."
+  checkedBy="One component type per pull request, each deleting the old code and naming the Subfloor requirement that covers every test it removed. The browser tests gained an iPhone-sized WebKit run for the sheets and menus."
+/>
+
 ## The build
 
 A worker on the Pi reads each cinema's public programme about four times a day. It keeps the raw response and records where and when every fact was seen. It matches programme entries to films through TMDB and Wikidata, merges copies of the same screening across sources, and turns the differences between runs into events: a new showtime, a move, a cancellation or a reinstatement. A run that fails changes nothing, so a broken source never cancels anything.
@@ -84,24 +93,26 @@ The web app is Next.js on Netlify, Czech first with a complete English version. 
 
 Opening to the public made the free tiers' limits real. A performance audit on 13 November found that one ordinary visit cost 46 serverless function calls, 40 of them prefetches of links the visitor never opened. At that rate the monthly allowance would have run out at about 2,700 visits. Public pages are now stored and rebuilt only when an ingest run changes the programme, links prefetch only when the visitor points at or touches them, and the database sleeps between the Pi's runs. The same visit now costs 4 to 6 calls.
 
+December was about running it well rather than adding more. Between 6 and 11 December the public site and the admin moved onto Subfloor. Film pages got short links with Kultomat's own film numbers (`/f/490`). Server and worker errors now reach me by email through the sender Kultomat already had, scrubbed of addresses and IDs and capped at ten a day, while sign-in links always keep 15 of the day's 100 emails. Raw copies of cinema pages are kept 30 days instead of 90, and the sales figures one source sends (seats sold, capacity, prices) are dropped before anything is stored.
+
 <Figure
   n={1}
   src={homeHero}
-  alt="Kultomat's home page on a desktop: the headline “Kultovky zpátky v kinech”, 20 films in 11 cinemas in the next 7 days, and the Angel's Egg poster with tomorrow's showtime at Edison Filmhub"
-  caption="The home page in Czech on 14 November 2026: the week's selection and the next screening at a glance."
+  alt="Kultomat's home page on a desktop in the light theme: the headline “Kultovky zpátky v kinech”, 19 films in 11 cinemas in the next 7 days, and the Raiders of the Lost Ark poster with tomorrow's showtime at Aero"
+  caption="The home page in Czech on 17 December 2026: the week's selection and the next screening at a glance."
 />
 
 <Figure
   n={2}
   wide
   src={homeWeek}
-  alt="The week's list: period chips from today to 30 days, a heading for each day, and one card per film with the year, director, running time, Prague showtimes and cinema"
-  caption="Each card is one film with all its showtimes and cinemas, grouped by day, 14 November 2026."
+  alt="The week's list: tabs for coming up and newly announced, period chips from today to 30 days and a date picker, then tomorrow's cards with the year, original title, director, running time, showtime and cinema; a film with no poster shows a card with its title and year instead"
+  caption="Each card is one film with all its showtimes and cinemas, grouped by day, 17 December 2026. A film with no poster gets a title card."
 />
 
 ## AI and collaboration
 
-I worked with AI coding agents. I wrote the specification, the milestones and the decision records in the repository, and agents implemented them one pull request at a time, about 340 by 14 November 2026. Agents also prepared the dated source research and the audits (security, production readiness, performance, tests and CI, web quality), which I read and decided on.
+I worked with AI coding agents. I wrote the specification, the milestones and the decision records in the repository, and agents implemented them one pull request at a time, about 470 by 17 December 2026. Agents also prepared the dated source research and the audits (security, production readiness, performance, tests and CI, web quality, and in December correctness, architecture and code cleanup), which I read and decided on.
 
 Social posts follow the same split. A playbook in the repository sets the voice, the sources and the checks. An agent drafts posts from Kultomat's programme export and dated research, never from TMDB data, and saves them only as drafts; I review, schedule and publish each one.
 
@@ -141,6 +152,11 @@ Kultomat itself calls no AI model. The short texts about each film are mine or a
     stale and the site stopped recommending its screenings, and none of them was
     reported as cancelled.
   </Outcome>
+  <Outcome>
+    Error emails paid off on their second day. On 17 December one reported a
+    film page failing while the sleeping database shut down; the fix, one retry
+    of a public read, was merged the same day.
+  </Outcome>
   {/* Hidden until there is enough data:
   <Outcome
     metric="[Visits]"
@@ -154,6 +170,8 @@ Kultomat itself calls no AI model. The short texts about each film are mine or a
 ## What I would <Re>re</Re>think
 
 The classic rule changed on first contact with real data: old films get far fewer votes, so they needed a lower bar, and some classics need a person to vouch for them. I would plan for an editorial layer from the start instead of hoping the numbers are enough.
+
+I would start the interface on a shared kit. Before December the web app had 55 style modules with their own copies of the same controls, 14 buttons and 12 chips among them, and moving them onto Subfloor took sixteen steps.
 
 I would also measure the free tiers' limits before launch, not after. A free plan that pauses the whole site at its limit needs a budget per visit from the first page, and prefetching every link on screen was a framework default nobody had counted.
 
