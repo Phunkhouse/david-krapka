@@ -33,7 +33,7 @@ Spustil jsem ho 26. října 2026 se sedmi kiny a k 7. listopadu pokrýval 17 kin
 
 Všechno: otázku, pravidla pro produkt a data, design, kód i provoz. Začalo to 24. října 2026 jako průzkum a první veřejná verze běžela o dva dny později.
 
-Napsal jsem specifikaci, milníky a ke každému důležitému rozhodnutí záznam; do 13. listopadu jich bylo 52. V produktu mám i stálou roli: každý týden projdu filmy, u kterých si párování nebylo jisté, rozhoduji, které klasiky web doporučí redakčně, a schvaluji každý příspěvek na sociální sítě, než vyjde.
+Napsal jsem specifikaci, milníky a ke každému důležitému rozhodnutí záznam; do 17. prosince jich bylo 56. V produktu mám i stálou roli: každý týden projdu filmy, u kterých si párování nebylo jisté, rozhoduji, které klasiky web doporučí redakčně, a schvaluji každý příspěvek na sociální sítě, než vyjde.
 
 ## Problém a omezení
 
@@ -74,6 +74,15 @@ Omezení, která rozhodla o všem ostatním:
   checkedBy="Dead-man kontrola si všimne, když Pi ztichne, a zdroj, který se 24 hodin nepodařilo stáhnout, se na veřejné stránce pokrytí označí jako neaktuální. Předem sepsané kapacitní hranice říkají, kdy je čas se přesunout."
 />
 
+<Decision
+  n={4}
+  name="Rozhraní na společné sadě komponent"
+  chose="Celé rozhraní přestavět na Subfloor, mou vlastní sadu přístupných komponent skoro bez vlastního vzhledu. Obrazovky berou komponenty jen z tenké vrstvy Kultomatu nad ní."
+  insteadOf="Vlastní sadu komponent jen pro Kultomat, se záložním React Aria"
+  because="Překryvná okna, fokus, zamykání posouvání a dotyky jsou přesně to, co se v každém prohlížeči rozbije jinak. Když to jednou opravím v Subfloor a otestuji v Chromiu, WebKitu i Firefoxu, pomůže to každému projektu, který ho používá. Kultomat si přitom drží svůj vzhled přes vlastní design tokeny."
+  checkedBy="Každý pull request převedl jeden typ komponenty, smazal starý kód a u každého odstraněného testu uvedl požadavek Subfloor, který ho nahrazuje. Testy v prohlížeči nově běží i ve WebKitu s velikostí iPhonu, aby hlídaly vysouvací panely a menu."
+/>
+
 ## Jak to vzniklo
 
 Skript na Pi čte veřejný program každého kina zhruba čtyřikrát denně. Ukládá si surovou odpověď a zaznamenává, kde a kdy který údaj viděl. Položky programu páruje s filmy přes TMDB a Wikidata, slučuje stejnou projekci z různých zdrojů a rozdíly mezi běhy převádí na události: nový termín, přesun, zrušení nebo obnovení. Když běh selže, nic se nezmění, takže rozbitý zdroj nikdy nic nezruší.
@@ -84,24 +93,26 @@ Web je v Next.js na Netlify, primárně česky a s kompletní anglickou verzí. 
 
 Jakmile se web otevřel veřejnosti, začaly limity bezplatných tarifů platit doopravdy. Audit výkonu 13. listopadu zjistil, že jedna běžná návštěva stála 46 volání serverových funkcí a 40 z nich bylo přednačítání odkazů, na které návštěvník nikdy neklikl. Při tomhle tempu by měsíční limit došel zhruba po 2 700 návštěvách. Veřejné stránky se teď ukládají a přegenerují se, jen když stažení program opravdu změní. Odkazy se přednačítají, až na ně návštěvník najede myší nebo na ně sáhne, a databáze mezi běhy na Pi spí. Stejná návštěva teď stojí 4 až 6 volání.
 
+Prosinec patřil spíš provozu než novým funkcím. Mezi 6. a 11. prosincem se veřejný web i administrace přestěhovaly na Subfloor. Stránky filmů dostaly krátké odkazy s vlastními čísly filmů Kultomatu (`/f/490`). Chyby webu i skriptu na Pi mi teď chodí e-mailem přes odesílání, které Kultomat už měl. Adresy a identifikátory se z nich mažou, denně jich přijde nejvýš deset a odkazům pro přihlášení vždycky zůstane 15 ze 100 denních e-mailů. Surové kopie stránek kin si nechávám 30 dní místo 90 a prodejní údaje, které posílá jeden zdroj (prodaná místa, kapacita, ceny), zahodím dřív, než se cokoli uloží.
+
 <Figure
   n={1}
   src={homeHero}
-  alt="Domovská stránka Kultomatu na počítači: nadpis „Kultovky zpátky v kinech“, 20 filmů v 11 kinech v příštích 7 dnech a plakát filmu Andělské vejce se zítřejší projekcí v Edison Filmhubu"
-  caption="Domovská stránka 14. listopadu 2026: výběr na tento týden a nejbližší projekce na první pohled."
+  alt="Domovská stránka Kultomatu na počítači ve světlém motivu: nadpis „Kultovky zpátky v kinech“, 19 filmů v 11 kinech v příštích 7 dnech a plakát filmu Indiana Jones a Dobyvatelé ztracené archy se zítřejší projekcí v Aeru"
+  caption="Domovská stránka 17. prosince 2026: výběr na tento týden a nejbližší projekce na první pohled."
 />
 
 <Figure
   n={2}
   wide
   src={homeWeek}
-  alt="Program na tento týden: výběr období od dneška do 30 dní, nadpis pro každý den a jedna karta na film s rokem, režisérem, délkou, pražskými časy a kinem"
-  caption="Každá karta je jeden film se všemi časy a kiny, seřazené po dnech, 14. listopadu 2026."
+  alt="Program na tento týden: přepínač Brzy v kině a Nově ohlášené, výběr období od dneška do 30 dní a výběr data, pod tím zítřejší karty s rokem, původním názvem, režisérem, délkou, časem a kinem; film bez plakátu má místo něj kartu s názvem a rokem"
+  caption="Každá karta je jeden film se všemi časy a kiny, seřazené po dnech, 17. prosince 2026. Film bez plakátu dostane kartu s názvem."
 />
 
 ## AI a spolupráce
 
-Pracoval jsem s AI agenty na programování. Specifikaci, milníky a záznamy rozhodnutí jsem psal do repozitáře a agenti podle nich stavěli, jeden pull request po druhém; do 14. listopadu 2026 jich bylo asi 340. Agenti připravili i datovaný průzkum zdrojů a audity (bezpečnost, připravenost na provoz, výkon, testy a CI, kvalita webu). Ty jsem četl a rozhodoval podle nich.
+Pracoval jsem s AI agenty na programování. Specifikaci, milníky a záznamy rozhodnutí jsem psal do repozitáře a agenti podle nich stavěli, jeden pull request po druhém; do 17. prosince 2026 jich bylo asi 470. Agenti připravili i datovaný průzkum zdrojů a audity (bezpečnost, připravenost na provoz, výkon, testy a CI, kvalita webu a v prosinci i správnost, architektura a úklid kódu). Ty jsem četl a rozhodoval podle nich.
 
 Stejně je rozdělená i práce na příspěvcích na sociální sítě. Příručka v repozitáři určuje tón, zdroje a kontroly. Agent píše návrhy z exportu programu Kultomatu a z datovaného průzkumu, nikdy z dat TMDB, a ukládá je jen jako koncepty. Každý pak projdu, naplánuji a zveřejním sám.
 
@@ -141,6 +152,12 @@ Kultomat sám žádný AI model nevolá. Krátké texty o filmech jsou moje nebo
     jako neaktuální, web jeho projekce přestal doporučovat a žádnou z nich
     neoznačil jako zrušenou.
   </Outcome>
+  <Outcome>
+    Chyby chodící e-mailem se vyplatily hned druhý den. Ráno 17. prosince jeden
+    přišel kvůli stránce filmu, která spadla, když se uspávaná databáze
+    vypínala. Oprava, jeden nový pokus o veřejné čtení, byla v kódu ještě týž
+    den.
+  </Outcome>
   {/* Skryto, dokud nebude dost dat:
   <Outcome metric="[Návštěvy]" source="[Cloudflare Web Analytics, období]">
     [Co číslo říká o tom, kdo web používá]
@@ -151,6 +168,8 @@ Kultomat sám žádný AI model nevolá. Krátké texty o filmech jsou moje nebo
 ## Co bych <Re>pře</Re>hodnotil
 
 Pravidlo pro klasiky se změnilo hned při prvním setkání se skutečnými daty. Staré filmy mají mnohem míň hlasů, takže potřebovaly nižší hranici, a za některé klasiky se musí zaručit člověk. Redakční vrstvu bych příště plánoval od začátku, místo abych doufal, že čísla budou stačit.
+
+Rozhraní bych příště postavil rovnou na společné sadě komponent. Do prosince měl web 55 stylových modulů a v nich vlastní kopie stejných ovládacích prvků, mimo jiné 14 tlačítek a 12 chipů. Převést je na Subfloor zabralo šestnáct kroků.
 
 Limity bezplatných tarifů bych taky změřil před spuštěním, ne až po něm. Když tarif při vyčerpání limitu pozastaví celý web, potřebujete od první stránky vědět, kolik stojí jedna návštěva. A přednačítání všech odkazů na obrazovce bylo výchozí chování frameworku, se kterým nikdo nepočítal.
 
