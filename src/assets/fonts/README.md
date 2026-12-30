@@ -10,6 +10,10 @@ Self-hosted fonts, loaded with the Astro Fonts API local provider ([decision 000
 
 All three are under the SIL Open Font License 1.1 ([LEG-008](../../../docs/SPEC.md#legal-requirements)), which allows these modified (subset) files. None declares a Reserved Font Name.
 
+## Loading
+
+`src/layouts/BaseLayout.astro` preloads the fonts at the top of every page: Rubik 900, Sora 400 and Sora 600 (the menu). Astro adds a stand-in for each font, scaled from Arial or Courier New, for the time before it arrives. `public/_headers` lets browsers keep everything under `/_astro/` for a year, which is safe because those file names change with their contents. `tests/e2e/design-system.spec.ts` checks the preloads, the caching and that each file downloads once. This follows the starter pack's `web-fonts` recipe.
+
 ## Guard: new copy cannot silently break the fonts
 
 `pnpm check:fonts` (part of `pnpm verify` and of the CI job `check`) reads the visible text of every built page and fails if any character, in its lower or upper case form (headings are uppercased by CSS), is not in `charset.json`. `charset.json` is written by the subset script and lists the characters the files were built for. A failure names the page and the characters, for example `ő (U+0151)`, and the fix is to regenerate (below), then commit the new `*-site-*` files and `charset.json` together. Characters that exist in the set but not in a particular font (the arrows) pass: they were already fallback glyphs and regenerating cannot change that.

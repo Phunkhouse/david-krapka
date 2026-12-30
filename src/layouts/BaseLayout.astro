@@ -61,7 +61,11 @@ const ogImage = new URL(image.src, Astro.site)
     <!-- Name under the iOS home-screen icon; without it iOS uses the long page title. -->
     <meta name="apple-mobile-web-app-title" content={copy.site.name} />
     <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
+    <!-- 600 is the menu and the line under the name: late, it moves the menu. -->
+    <Font
+      cssVariable="--font-body"
+      preload={[{ weight: 400 }, { weight: 600 }]}
+    />
     <Font cssVariable="--font-mono" />
     <title>{title}</title>
     <meta name="description" content={description} />
