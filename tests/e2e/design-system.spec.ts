@@ -24,6 +24,57 @@ test('self-hosted fonts load from the site itself', async ({ page }) => {
   )
 })
 
+for (const path of ['/', '/cs/']) {
+  test(`fonts are preloaded, cached and downloaded once on ${path}`, async ({
+    page,
+    request,
+  }) => {
+    const downloads: string[] = []
+    page.on('request', (req) => {
+      if (req.resourceType() === 'font') downloads.push(req.url())
+    })
+    await page.goto(path, { waitUntil: 'networkidle' })
+
+    const preloads = await page
+      .locator('link[rel="preload"][as="font"]')
+      .evaluateAll((links) => {
+        const faces = [...document.styleSheets]
+          .flatMap((sheet) => [...sheet.cssRules])
+          .filter((rule) => rule instanceof CSSFontFaceRule)
+        return links.map((link) => {
+          const href = link.getAttribute('href') ?? ''
+          const style = faces.find((face) =>
+            face.style.getPropertyValue('src').includes(href),
+          )?.style
+          const family = style?.getPropertyValue('font-family') ?? 'unknown'
+          return {
+            href,
+            font: `${family.replaceAll('"', '').split('-')[0]} ${style?.getPropertyValue('font-weight')}`,
+          }
+        })
+      })
+    // The fonts of the header and the hero text. Space Mono is left out: its
+    // stand-in has the same letter widths, so nothing moves.
+    expect(preloads.map(({ font }) => font).sort()).toEqual([
+      'Rubik 900',
+      'Sora 400',
+      'Sora 600',
+    ])
+
+    for (const { href } of preloads) {
+      const response = await request.get(href)
+      expect(response.status()).toBe(200)
+      expect(response.headers()['cache-control']).toBe(
+        'public, max-age=31536000, immutable',
+      )
+    }
+
+    // A second download means a preload does not match its @font-face.
+    expect(downloads.length).toBeGreaterThan(0)
+    expect(downloads).toHaveLength(new Set(downloads).size)
+  })
+}
+
 test('the removed specimen page is a 404', async ({ request }) => {
   const response = await request.get('/specimen/')
   expect(response.status()).toBe(404)
